@@ -4,7 +4,10 @@ def call(String status, String note = '') {
         : '❌ *Failed\\!* Your task has failed\\.'
 
     if (note) {
-        message += "\n\n📦 Note:\n${note}"
+        def escaped = note.replaceAll(
+    /([_*\[\]()~`>#+\-=|{}.!\\])/,
+    /\\$1/)
+        message += "\n\n📦 *Note:*\n${escaped}"
     }
     withCredentials([usernamePassword(credentialsId: 'TG_BOT', passwordVariable: 'Token', usernameVariable: 'ID')]) {
         withEnv(["MESSAGE=${message}"]) {
