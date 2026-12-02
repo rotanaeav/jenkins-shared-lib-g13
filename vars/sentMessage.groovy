@@ -7,7 +7,7 @@ def call(String status, String note = '') {
         def escaped = note.replaceAll(
     /([_*\[\]()~`>#+\-=|{}.!\\])/,
     /\\$1/)
-        message += "\n\n📦 *Note:*\n${escaped}"
+        message += "\n\n📦 *Note:* The Project is :\n*${escaped}* Project"
     }
     withCredentials([usernamePassword(credentialsId: 'TG_BOT', passwordVariable: 'Token', usernameVariable: 'ID')]) {
         withEnv(["MESSAGE=${message}"]) {
