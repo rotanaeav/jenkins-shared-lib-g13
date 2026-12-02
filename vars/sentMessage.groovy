@@ -4,7 +4,7 @@ def call(String status, String note = '') {
         : '❌ *Failed\\!* Your task has failed\\.'
 
     if (note) {
-        message += "\\n\\n📦 Note:\\n${note}"
+        message += "\n\n📦 Note:\n${note}"
     }
     withCredentials([usernamePassword(credentialsId: 'TG_BOT', passwordVariable: 'Token', usernameVariable: 'ID')]) {
         withEnv(["MESSAGE=${message}"]) {
