@@ -1,20 +1,26 @@
-# react.Dockerfile For ReactJs 
-# stage 1 
 FROM node:alpine AS builder
+
 WORKDIR /app
+
 COPY package*.json ./
-RUN npm i
+RUN npm ci
 
-# COPY  . . 
+COPY index.html ./
+COPY vite.config.mjs ./
 COPY src ./src
-COPY public ./public 
-RUN npm run build 
+COPY public ./public
 
-# Stage:2 production 
-FROM nginx:alpine 
-#FROM nginx:1.19
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=builder /app/build /usr/share/nginx/html
-EXPOSE 80 
-# nginx as background and foreground 
-ENTRYPOINT [ "nginx", "-g", "daemon off;" ]
+RUN npm run build
+
+# Stage 2: Production
+FROM nginxinc/nginx-unprivileged:alpine-slim
+
+USER root
+RUN apk update && apk upgrade --no-cache
+
+COPY --from=builder --chown=101:101 /app/dist /usr/share/nginx/html
+
+USER 101
+EXPOSE 8080
+
+CMD ["nginx", "-g", "daemon off;"]
